@@ -1,76 +1,69 @@
 # Task Management Application
 
-A full-stack web application built with React, Node.js, Express, and MongoDB to manage and track software development tasks.
+A lightning-fast, standalone React application built with Vite and Tailwind CSS to manage and track software development tasks directly in your browser.
 
 ## Tech Stack
-- **Frontend:** React (Vite), Tailwind CSS, Axios
-- **Backend:** Node.js, Express
-- **Database:** MongoDB
-- **Deployment:** Ready for Vercel
+- **Frontend:** React (Vite), Tailwind CSS
+- **Storage:** Browser `localStorage` (No database or backend server required!)
+- **Deployment:** Ready for Vercel & Docker
 
-  <img width="1892" height="917" alt="image" src="https://github.com/user-attachments/assets/48489ea4-1df2-4988-8d89-7652bb874ebd" />
+<img width="1892" height="917" alt="image" src="https://github.com/user-attachments/assets/48489ea4-1df2-4988-8d89-7652bb874ebd" />
 
 
 ## Folder Structure
 ```
 task-management/
 │
-├── client/           # React frontend
-│
-├── server/           # Express backend
-│
-└── vercel.json       # Vercel deployment configuration
+├── client/           # React frontend application
+├── Dockerfile        # Docker configuration for containerization
+└── README.md         # Documentation
 ```
+*(Note: Earlier backend dependencies and server files have been removed in favor of a purely frontend architecture for maximum speed and simplicity).*
 
 ## Features
-- Create tasks with ID, Employee Name, Title, and Completion status
-- View all submitted tasks in a dynamic table
-- Clean, modern UI with Tailwind CSS and glassmorphism styling
-- Responsive design for all screen sizes
+- **Custom Task Titles:** Type any title you want for your tasks.
+- **Task Limit:** Built-in validation limits the list to a maximum of 10 active tasks.
+- **Light & Dark Theme:** Stylish toggle to seamlessly switch between light and dark modes, with persistent styling.
+- **Local Storage:** Instantly saves all your data directly to your browser's memory. No loading screens, no network latency.
+- **Dynamic Table:** View all submitted tasks in a beautiful, responsive table.
+- **Glassmorphism:** Clean, modern UI utilizing Tailwind CSS.
 
 ## Prerequisites
-- Node.js (v16+)
-- MongoDB connection string (MongoDB Atlas)
+- Node.js (v16+) (For local development)
+- Docker (Optional, for container deployment)
 
 ## Installation & Local Development
 
-### 1. Backend Setup
-```bash
-cd server
-npm install
-```
-- Create a `.env` file in the `server` directory (or use the provided template).
-- Add your MongoDB connection string: `MONGODB_URI=your_mongodb_connection_string`
-- Start the server:
-```bash
-npm run dev
-# Server will run on http://localhost:5000
-```
-
-### 2. Frontend Setup
 ```bash
 cd client
 npm install
 npm run dev
-# Client will run on http://localhost:5173
+# The application will run on http://localhost:5173
 ```
-
-## API Endpoints
-- **POST /api/tasks:** Creates a new task.
-- **GET /api/tasks:** Retrieves all submitted tasks.
 
 ## Vercel Deployment Instructions
 
-This project is fully configured for Vercel deployment using a monorepo structure.
+Since this app relies purely on the frontend and `localStorage`, deploying to Vercel is incredibly simple:
 
 1. Push your code to a GitHub repository.
 2. Go to Vercel and select **"Add New Project"**.
 3. Import your GitHub repository.
 4. **Important Settings:**
-   - **Framework Preset:** Other (or leave blank)
-   - **Root Directory:** `./` (Leave it at the root to allow `vercel.json` to handle both client and server).
-   - Alternatively, you can deploy just the `client` as one project and `server` as a separate project if preferred.
-5. In the **Environment Variables** section on Vercel, add your `MONGODB_URI`.
-6. Click **Deploy**.
+   - **Root Directory:** Edit this and select `client`. (Vercel will automatically detect Vite and set the build commands).
+5. Click **Deploy**.
 
-*The `vercel.json` automatically routes `/api/*` to the Express backend and all other traffic to the React frontend.*
+## Docker Deployment Instructions
+
+A Dockerfile has been included to easily containerize and run the application using Nginx.
+
+1. Build the Docker image from the root directory:
+```bash
+docker build -t task-management-app .
+```
+
+2. Run the Docker container:
+```bash
+docker run -p 8080:80 task-management-app
+```
+
+3. Open your browser and navigate to `http://localhost:8080`.
