@@ -22,6 +22,10 @@ app.post('/api/tasks', (req, res) => {
       return res.status(400).json({ message: 'All fields are required.' });
     }
 
+    if (tasks.length >= 10) {
+      return res.status(400).json({ message: 'Maximum limit of 10 tasks reached.' });
+    }
+
     const newTask = {
       _id: Date.now().toString(), // Generate a mock unique ID
       taskId,
