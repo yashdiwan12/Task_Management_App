@@ -6,8 +6,7 @@ A lightning-fast, standalone React application built with Vite and Tailwind CSS 
 - **Frontend:** React (Vite), Tailwind CSS
 - **Storage:** Browser `localStorage` (No database or backend server required!)
 - **Deployment:** Ready for Vercel & Docker
-
-<img width="1892" height="917" alt="image" src="https://github.com/user-attachments/assets/48489ea4-1df2-4988-8d89-7652bb874ebd" />
+![Task Management App Screenshot](./screenshot.png)
 
 
 ## Folder Structure
